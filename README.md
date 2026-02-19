@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+## 🚀 Overview
+Smart Bookmark App is a Next.js + Supabase project that allows users to save, manage, and sync bookmarks in realtime.  
+It supports Google authentication, row-level security (RLS) for privacy, and live updates across multiple sessions.
 
-First, run the development server:
+---
 
+## 🛠️ Tech Stack
+- **Frontend:** Next.js (React, TypeScript)
+- **Backend:** Supabase (PostgreSQL, Realtime, Auth)
+- **Deployment:** Vercel
+- **Version Control:** Git + GitHub
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
 ```bash
+git clone https://github.com/bibinamt123/Smart-Bookmark-App.git
+cd Smart-Bookmark-App
+
+### 2. Install Dependencies
+npm install
+
+### 3.Environment Variables
+Create a .env.local file and add:
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+
+### 4. Run Locally
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Visit http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🌐 Deployment (Vercel)
+Push code to GitHub (main branch).
+Import repo into Vercel.
+Add environment variables in Vercel → Settings → Environment Variables:
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Deploy 🚀
+Update Supabase Auth → URL Configuration:
+Site URL → https://smartbookmarkapp-puce.vercel.app
+Redirect URL → https://smartbookmarkapp-puce.vercel.app
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Update Google Cloud OAuth Client:
+Authorized JavaScript origins → https://smartbookmarkapp-puce.vercel.app
+Authorized redirect URIs → https://smartbookmarkapp-puce.vercel.app
 
-## Learn More
+🛠️ Problems I Ran Into & Solutions
+1. Git Errors
+Problem: remote origin already exists, src refspec main does not match any.
 
-To learn more about Next.js, take a look at the following resources:
+Solution: Renamed branch to main (git branch -M main), updated remote (git remote set-url origin <repo-url>), then pushed successfully.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Vercel Project Naming
+Problem: Vercel rejected Smart-Bookmark-App (uppercase not allowed).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Solution: Renamed project to smart-bookmark-app.
 
-## Deploy on Vercel
+3. Build Error: supabaseUrl is required
+Problem: Missing environment variables in Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Solution: Added NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel settings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Authentication Redirect
+Problem: After Google login, redirected to localhost:3000.
+
+Solution: Updated Supabase Auth → Site URL and Redirect URLs to Vercel domain. Updated Google Cloud OAuth settings with Vercel domain.
+
+5. Realtime Not Showing Tables
+Problem: bookmarks table not listed in Realtime section.
+Solution: Added table to supabase_realtime publication:
+alter publication supabase_realtime add table public.bookmarks;
+
+✅ Final Outcome
+Live app deployed at:
+https://smartbookmarkapp-puce.vercel.app
+Features working:
+Google login
+Bookmark add/delete
+Realtime sync across sessions
+Privacy with RLS policies
